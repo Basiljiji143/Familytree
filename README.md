@@ -1,10 +1,11 @@
 # Family Tree Site
 
 An interactive, pannable/zoomable family tree. Visitors can drag around,
-search for a name, and tap any card to see that person's details in a
-pop-up. Nobody can edit it from the website itself — the only way to
-change it is by editing [data.js](data.js) and pushing to this repo,
-which only you can do.
+search for a name, tap any card to see that person's details in a
+pop-up, and ask a built-in "Relation Finder" chat how two people are
+connected (e.g. "How is Mia related to Carlos?"). Nobody can edit it
+from the website itself — the only way to change it is by editing
+[data.js](data.js) and pushing to this repo, which only you can do.
 
 ## Files
 
@@ -14,10 +15,31 @@ which only you can do.
 | `index.html` | Page structure. |
 | `styles.css` | Visual design. |
 | `app.js` | Renders the tree, pan/zoom, search, pop-ups. Read-only logic — no need to touch it. |
+| `relationships.js` | The "Relation Finder" chat widget — works out how any two people are related from `data.js`. No need to touch it. |
+
+## The Relation Finder
+
+The chat bubble (bottom-left) lets a visitor type something like:
+
+- "How is Mia Park related to Carlos Rivera?"
+- "Mateo and Isabella"
+- "James Park vs Luis Rivera"
+
+It isn't a connected AI — there's no server or API key involved. It's a
+small algorithm that walks the parent/child and spouse links in
+`data.js` and works out the correct term itself (parent, grandchild,
+sibling, 1st cousin, 2nd cousin once removed, aunt/uncle, in-law,
+etc). It runs entirely in the visitor's browser and always matches
+exactly what `data.js` says, so the more complete you make the data,
+the better its answers.
 
 ## Adding / editing people
 
-Open `data.js`. Each person is one object in the `people` list, e.g.:
+**Easiest way:** just tell Claude the details in chat (names, relationships,
+dates, bios) — Claude can edit `data.js`, commit, and push the update for
+you directly in this project folder.
+
+**Or do it yourself:** open `data.js`. Each person is one object in the `people` list, e.g.:
 
 ```js
 {

@@ -43,7 +43,27 @@
     </div>
   </div>
 
+  <button id="chatToggle" class="chat-toggle" aria-label="Open relationship finder" title="Ask how two people are related">
+    <span>💬</span>
+  </button>
+
+  <div id="chatPanel" class="chat-panel">
+    <div class="chat-header">
+      <div>
+        <div class="chat-title">Relation Finder</div>
+        <div class="chat-subtitle">Ask how two people are related</div>
+      </div>
+      <button id="chatClose" class="chat-close" aria-label="Close">×</button>
+    </div>
+    <div id="chatMessages" class="chat-messages"></div>
+    <form id="chatForm" class="chat-form">
+      <input id="chatInput" type="text" placeholder="e.g. How is Mia related to Carlos?" autocomplete="off" />
+      <button type="submit" class="chat-send" aria-label="Send">➤</button>
+    </form>
+  </div>
+
   <script src="data.js"></script>
   <script src="app.js"></script>
+  <script src="relationships.js"></script>
 </body>
 </html>
