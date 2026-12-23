@@ -123,7 +123,7 @@ const FAMILY_DATA = {
     { id: "p38", name: "Basil Jiji", parentIds: ["p19", "p20"], spouseId: "p39" },
     { id: "p39", name: "Shilu James", parentIds: [], spouseId: "p38" },
 
-    { id: "p40", name: "Alphy Jiji", parentIds: ["p19", "p20"], spouseId: "" },
+    { id: "p40", name: "Alphi Jiji", parentIds: ["p19", "p20"], spouseId: "" },
     // not yet married
 
     // ---------- Generation 3: Biju Mathew & Shani Biju's children ----------
