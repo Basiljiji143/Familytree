@@ -25,150 +25,92 @@
    -----------------------
    Delete their object. Then remove their id from any parentIds/spouseId
    fields that still reference them.
+
+   PENDING NAMES (left out for now — add them whenever ready)
+   -------------------------------------------------------------
+     - Easso Chacko's wife (generation 0)
+     - MC Varghese's wife
+     - Sajeev Varghese's wife
+     - MC Varghese's 4th child (a daughter) and her husband
+     - MC Thomas's wife
+     - Shibi's husband
+     - Easso Chacko's 4th and 5th children (not yet named at all)
+     - MC Mathew's wife
+   To add any of these: give them a new id, set their parentIds/spouseId
+   to link them in, and (for a spouse) set the existing person's spouseId
+   to point back at the new id.
 ===================================================================== */
 
 const FAMILY_DATA = {
-  familyName: "The Rivera Family",
+  familyName: "Easso Chacko Family",
 
   people: [
-    // ---------- Generation 1 (founders) ----------
-    {
-      id: "p1",
-      name: "Carlos Rivera",
-      birthYear: 1938,
-      deathYear: 2014,
-      occupation: "Carpenter",
-      bio: "Emigrated from Guadalajara in 1962 and built the family home with his own hands. Known for his dominoes nights and terrible jokes.",
-      photo: "",
-      parentIds: [],
-      spouseId: "p2",
-    },
-    {
-      id: "p2",
-      name: "Elena Rivera",
-      birthYear: 1941,
-      deathYear: 2019,
-      occupation: "Seamstress",
-      bio: "Ran a small tailoring shop for 30 years. Famous in the family for her tamales at Christmas.",
-      photo: "",
-      parentIds: [],
-      spouseId: "p1",
-    },
+    // ---------- Generation 0 ----------
+    { id: "p1", name: "Easso Chacko", parentIds: [], spouseId: "" },
+    // Easso Chacko's wife — name pending
 
-    // ---------- Generation 2 ----------
-    {
-      id: "p3",
-      name: "Miguel Rivera",
-      birthYear: 1963,
-      occupation: "Civil Engineer",
-      bio: "Eldest son. Moved to Austin in 1990 and designed bridges across Texas for 25 years.",
-      photo: "",
-      parentIds: ["p1", "p2"],
-      spouseId: "p4",
-    },
-    {
-      id: "p4",
-      name: "Sofia Alvarez",
-      birthYear: 1965,
-      occupation: "Nurse",
-      bio: "Married into the family in 1988. Worked in pediatric care; loves gardening roses.",
-      photo: "",
-      parentIds: [],
-      spouseId: "p3",
-    },
-    {
-      id: "p5",
-      name: "Ana Rivera",
-      birthYear: 1967,
-      occupation: "School Principal",
-      bio: "Second child. Known for being the family peacemaker and organizing every reunion.",
-      photo: "",
-      parentIds: ["p1", "p2"],
-      spouseId: "p6",
-    },
-    {
-      id: "p6",
-      name: "David Chen",
-      birthYear: 1964,
-      occupation: "Architect",
-      bio: "Met Ana in college. Designed the extension on the family home in 2001.",
-      photo: "",
-      parentIds: [],
-      spouseId: "p5",
-    },
-    {
-      id: "p7",
-      name: "Luis Rivera",
-      birthYear: 1970,
-      occupation: "Chef",
-      bio: "Youngest son, runs a restaurant downtown. Still single and proud of it.",
-      photo: "",
-      parentIds: ["p1", "p2"],
-      spouseId: "",
-    },
+    // ---------- Generation 1 (children of Easso Chacko) ----------
+    { id: "p3", name: "MC Varghese", parentIds: ["p1"], spouseId: "" },
+    // MC Varghese's wife — name pending
 
-    // ---------- Generation 3 ----------
-    {
-      id: "p8",
-      name: "Camila Rivera",
-      birthYear: 1990,
-      occupation: "Product Designer",
-      bio: "Miguel and Sofia's daughter. Designs apps for a living and the family website for fun.",
-      photo: "",
-      parentIds: ["p3", "p4"],
-      spouseId: "p9",
-    },
-    {
-      id: "p9",
-      name: "James Park",
-      birthYear: 1989,
-      occupation: "Software Engineer",
-      bio: "Married Camila in 2016. Met her at a hackathon.",
-      photo: "",
-      parentIds: [],
-      spouseId: "p8",
-    },
-    {
-      id: "p10",
-      name: "Mateo Rivera",
-      birthYear: 1993,
-      occupation: "Musician",
-      bio: "Miguel and Sofia's son. Plays bass in a touring band.",
-      photo: "",
-      parentIds: ["p3", "p4"],
-      spouseId: "",
-    },
-    {
-      id: "p11",
-      name: "Isabella Chen",
-      birthYear: 1995,
-      occupation: "Doctor",
-      bio: "Ana and David's only child. Followed her mother into public service, but in medicine.",
-      photo: "",
-      parentIds: ["p5", "p6"],
-      spouseId: "",
-    },
+    { id: "p9", name: "MC Thomas", parentIds: ["p1"], spouseId: "" },
+    // MC Thomas's wife — name pending
 
-    // ---------- Generation 4 ----------
-    {
-      id: "p12",
-      name: "Noah Park",
-      birthYear: 2018,
-      occupation: "",
-      bio: "Camila and James's son. Loves dinosaurs.",
-      photo: "",
-      parentIds: ["p8", "p9"],
-      spouseId: "",
-    },
-    {
-      id: "p13",
-      name: "Mia Park",
-      birthYear: 2021,
-      occupation: "",
-      bio: "Camila and James's daughter. The youngest Rivera so far.",
-      photo: "",
-      parentIds: ["p8", "p9"],
-      spouseId: "",
-    },
+    { id: "p16", name: "MC Mathew", parentIds: ["p1"], spouseId: "" },
+    // MC Mathew's wife — name pending
+
+    // (4th and 5th children of Easso Chacko — names pending)
+
+    { id: "p23", name: "Baby MC", parentIds: ["p1"], spouseId: "p24" },
+    { id: "p24", name: "Saly Baby", parentIds: [], spouseId: "p23" },
+
+    { id: "p27", name: "Moly Elias", parentIds: ["p1"], spouseId: "p28" },
+    { id: "p28", name: "TK Elias", parentIds: [], spouseId: "p27" },
+
+    // ---------- Generation 2: MC Varghese's children ----------
+    { id: "p4", name: "Georgekutty", parentIds: ["p3"], spouseId: "p5" },
+    { id: "p5", name: "Alice", parentIds: [], spouseId: "p4" },
+
+    { id: "p6", name: "Sunny", parentIds: ["p3"], spouseId: "p7" },
+    { id: "p7", name: "Jessy", parentIds: [], spouseId: "p6" },
+
+    { id: "p8", name: "Sajeev Varghese", parentIds: ["p3"], spouseId: "" },
+    // Sajeev Varghese's wife — name pending
+
+    // (MC Varghese's 4th child, a daughter, and her husband — names pending)
+
+    // ---------- Generation 2: MC Thomas's children ----------
+    { id: "p10", name: "Shibu", parentIds: ["p9"], spouseId: "p11" },
+    { id: "p11", name: "Nisha", parentIds: [], spouseId: "p10" },
+
+    { id: "p12", name: "Shinoj", parentIds: ["p9"], spouseId: "p13" },
+    { id: "p13", name: "Mini", parentIds: [], spouseId: "p12" },
+
+    { id: "p14", name: "Shiju", parentIds: ["p9"], spouseId: "" },
+    // not yet married
+
+    { id: "p15", name: "Shibi", parentIds: ["p9"], spouseId: "" },
+    // Shibi's husband — name pending
+
+    // ---------- Generation 2: MC Mathew's children ----------
+    { id: "p17", name: "Babu Mathew", parentIds: ["p16"], spouseId: "p18" },
+    { id: "p18", name: "Jolly Babu", parentIds: [], spouseId: "p17" },
+
+    { id: "p19", name: "Jiji Mathew", parentIds: ["p16"], spouseId: "p20" },
+    { id: "p20", name: "Litty Jiji", parentIds: [], spouseId: "p19" },
+
+    { id: "p21", name: "Biju Mathew", parentIds: ["p16"], spouseId: "p22" },
+    { id: "p22", name: "Shani Biju", parentIds: [], spouseId: "p21" },
+
+    // ---------- Generation 2: Baby MC & Saly Baby's children ----------
+    { id: "p25", name: "Sebi", parentIds: ["p23", "p24"], spouseId: "p26" },
+    { id: "p26", name: "Sarga", parentIds: [], spouseId: "p25" },
+
+    // ---------- Generation 2: Moly Elias & TK Elias's children ----------
+    { id: "p29", name: "Biju", parentIds: ["p27", "p28"], spouseId: "p30" },
+    { id: "p30", name: "Anju", parentIds: [], spouseId: "p29" },
+
+    { id: "p31", name: "Sicy Thomas", parentIds: ["p27", "p28"], spouseId: "p32" },
+    { id: "p32", name: "Jijo Thomas", parentIds: [], spouseId: "p31" },
   ],
 };

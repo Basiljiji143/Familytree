@@ -308,7 +308,7 @@
   let scale = 1;
   let tx = 0;
   let ty = 0;
-  const MIN_SCALE = 0.25;
+  const MIN_SCALE = 0.08;
   const MAX_SCALE = 2.2;
 
   function applyTransform() {
@@ -319,7 +319,7 @@
     const vw = viewportEl.clientWidth;
     const vh = viewportEl.clientHeight - 60;
     const s = Math.min(vw / canvasWidth, vh / canvasHeight, 1);
-    scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, s));
+    scale = Math.min(MAX_SCALE, s); // no MIN_SCALE floor here: a wide tree must still fit fully
     tx = (vw - canvasWidth * scale) / 2;
     ty = 70 + (vh - canvasHeight * scale) / 2;
     applyTransform();
