@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Family Tree</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <h1 id="familyTitle">Family Tree</h1>
+    <div class="search-wrap">
+      <input id="searchInput" type="text" placeholder="Find someone by name…" autocomplete="off" />
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </header>
+
+  <main id="viewport" class="viewport">
+    <div id="canvas" class="canvas">
+      <svg id="lines" class="lines"></svg>
+      <div id="nodes" class="nodes"></div>
+    </div>
+  </main>
+
+  <div class="controls">
+    <button id="zoomIn" title="Zoom in">+</button>
+    <button id="zoomOut" title="Zoom out">−</button>
+    <button id="fitBtn" title="Fit to screen">⤢</button>
+  </div>
+
+  <div id="hint" class="hint">Drag to pan · Scroll or pinch to zoom · Tap a name for details</div>
+
+  <div id="modalOverlay" class="modal-overlay">
+    <div class="modal">
+      <button id="modalClose" class="modal-close" aria-label="Close">×</button>
+      <div class="modal-avatar" id="modalAvatar"></div>
+      <h2 id="modalName"></h2>
+      <div id="modalMeta" class="modal-meta"></div>
+      <div id="modalOccupation" class="modal-occupation"></div>
+      <p id="modalBio" class="modal-bio"></p>
+      <div class="modal-relations" id="modalRelations"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
