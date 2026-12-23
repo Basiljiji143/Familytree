@@ -35,7 +35,6 @@
      - MC Thomas's wife
      - Shibi's husband
      - Easso Chacko's 4th and 5th children (not yet named at all)
-     - MC Mathew's wife
    To add any of these: give them a new id, set their parentIds/spouseId
    to link them in, and (for a spouse) set the existing person's spouseId
    to point back at the new id.
@@ -56,8 +55,8 @@ const FAMILY_DATA = {
     { id: "p9", name: "MC Thomas", parentIds: ["p1"], spouseId: "" },
     // MC Thomas's wife — name pending
 
-    { id: "p16", name: "MC Mathew", parentIds: ["p1"], spouseId: "" },
-    // MC Mathew's wife — name pending
+    { id: "p16", name: "MC Mathew", parentIds: ["p1"], spouseId: "p33" },
+    { id: "p33", name: "Eliyamma", parentIds: [], spouseId: "p16" },
 
     // (4th and 5th children of Easso Chacko — names pending)
 
@@ -112,5 +111,23 @@ const FAMILY_DATA = {
 
     { id: "p31", name: "Sicy Thomas", parentIds: ["p27", "p28"], spouseId: "p32" },
     { id: "p32", name: "Jijo Thomas", parentIds: [], spouseId: "p31" },
+
+    // ---------- Generation 3: Babu Mathew & Jolly Babu's children ----------
+    { id: "p34", name: "Jency Babu", parentIds: ["p17", "p18"], spouseId: "p35" },
+    { id: "p35", name: "Aiwin Enassu", parentIds: [], spouseId: "p34" },
+
+    { id: "p36", name: "Jesny Babu", parentIds: ["p17", "p18"], spouseId: "p37" },
+    { id: "p37", name: "Basil Babu", parentIds: [], spouseId: "p36" },
+
+    // ---------- Generation 3: Jiji Mathew & Litty Jiji's children ----------
+    { id: "p38", name: "Basil Jiji", parentIds: ["p19", "p20"], spouseId: "p39" },
+    { id: "p39", name: "Shilu James", parentIds: [], spouseId: "p38" },
+
+    { id: "p40", name: "Alphy Jiji", parentIds: ["p19", "p20"], spouseId: "" },
+    // not yet married
+
+    // ---------- Generation 3: Biju Mathew & Shani Biju's children ----------
+    { id: "p41", name: "Basil Biju", parentIds: ["p21", "p22"], spouseId: "" },
+    { id: "p42", name: "Biyona Biju", parentIds: ["p21", "p22"], spouseId: "" },
   ],
 };
